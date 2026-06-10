@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Base Apparel coming soon page</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <link rel="stylesheet" href="Sty.css">
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="./images/logo.svg" alt="logo picture" class="logo">
+    <div class="textPart">
+      
+      <p class="text1"><span>We're</span> coming soon</p>
+      <p class="text2">Hello fellow shoppers! We're currently building our new fashion store. 
+    Add your email below to stay up-to-date with announcements and our launch deals.</p>
+      <div class="inputPart">
+        <div class="inputEmail">
+          <input type="email" placeholder="Email Address" class="inputt" >
+          <img src="./images/icon-error.svg" alt="error" class="errorIcon">
+          <div class="arrow">
+            <img src="./images/icon-arrow.svg" alt="arrow picture">
+          </div>
+        </div>
+        <div class="error">
+          <p>Please provide a valid email</p>
+        </div>
+      </div>
+      
+    </div>
+    <div class="imgPart">
+      <img src="./images/hero-desktop.jpg" alt="picture" class="mainPic">
+    </div>
+  </main>
+  
+  <footer class="attribution">
+  Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+      Coded by <a href="#">Your Name Here</a>.
+  </footer>
+  <script>
+    const input = document.querySelector('input');
+    const emailCheck = /^(\S+)@(\S+)\.(\S+)$/;
+    if(window.innerWidth < 500) {
+      document.querySelector('.mainPic').src = "./images/hero-mobile.jpg";
+    }
+
+    document.querySelector('.arrow').addEventListener('click', () => {
+      if(input.value.search(emailCheck) === -1){
+        console.log('nope');
+        document.querySelector('.error').style.display = 'block';
+        document.querySelector('.errorIcon').style.display = 'block';
+        document.querySelector('.inputt').style.border = '1px solid red';
+        
+      }else {
+        
+        document.querySelector('.error').style.display = 'none';
+        document.querySelector('.errorIcon').style.display = 'none';
+        document.querySelector('.inputt').style.border = '1px solid hsl(0, 36%, 70%)';
+      }
+      console.log(input.value.search(emailCheck));
+      
+    });
+  </script>
+</body>
+</html>

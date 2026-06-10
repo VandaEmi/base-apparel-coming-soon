@@ -1,0 +1,223 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+main{
+    display: flex;
+    height: 350px;
+    width: 85vw;
+    max-width: 700px;
+    background-color: hsl(0, 100%, 98%);
+    font-family: Arial, Helvetica, sans-serif;
+    position: relative;
+}
+.textPart{
+    width: 60%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 150px 3rem;
+    position: relative;
+    gap: 1rem;
+    background-image: url('./images/bg-pattern-desktop.svg');
+    left: 0;
+    
+}
+.logo{
+    width: 80px;
+    position: absolute;
+    top: 10px;
+    left: 3rem;
+    z-index: 1;
+}
+.text1 {
+    font-size: 30px;
+    width: 80%;
+    letter-spacing: 10px;
+    font-weight: 600;
+    line-height: 35px;
+    text-transform: uppercase;
+}
+.text1 span {
+    font-weight: 100;
+    color:hsl(0, 36%, 70%) ;
+}
+.text2 {
+    font-size: 11px;
+    color: hsl(0, 36%, 70%);
+    line-height: 15px;
+}
+
+
+.inputEmail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 300px;
+}
+.inputEmail input{
+    padding: 0 15px;
+    height: 40px;
+    border: 1px solid hsl(0, 36%, 70%) ;
+    border-radius: 30px;
+    width: 100%;
+    
+}
+.inputEmail input:focus {
+    outline: 3px solid pink;
+}
+.inputEmail input::placeholder {
+    color: hsl(0, 36%, 70%);
+    font-size: 12px;
+    font-weight: bold;
+}
+.inputEmail .arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    width: 60px;
+    position: absolute;
+    right: 0;
+    background-image: linear-gradient(to right, hsl(0, 80%, 86%) , hsl(0, 74%, 74%));
+    
+    border-radius: 30px;
+}
+.inputEmail .arrow img{
+    width: 10px;
+    height: 20px;
+}
+.errorIcon {
+    display: none;
+    position: absolute;
+    right: 70px;
+    width: 20px;
+}
+.error {
+    display: none;
+}
+.error p {
+    position: absolute;
+    left: 15px;
+    bottom: -12px;
+    color: red;
+    font-size: 10px;
+}
+.inputPart {
+    position: relative;
+}
+
+.imgPart {
+    width: 40%;
+    position: absolute;
+    right: 0;
+    height: 100%;
+}
+.imgPart img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+footer {
+    position: absolute;
+    bottom: 0;
+}
+.inputPart {
+    position: relative;
+}
+
+
+@media (max-width : 500px) {
+   main {
+    height: 95vh;
+    width: 80vw;
+    position: relative;
+   }
+   .logo {
+    top: 15px;
+    left: 15px;
+    
+   }
+   .imgPart {
+        position: absolute;
+        top: 40px;
+        height: 35%;
+        width: 100%;
+   }
+   .textPart {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 60%;
+        padding: 1rem;
+        justify-content: center;
+        align-items: center;
+   }
+   .text1 {
+        font-size: 20px;
+        width: 80%;
+        letter-spacing: 10px;
+        font-weight: 600;
+        line-height: 25px;
+        text-transform: uppercase;
+        text-align: center;
+    }
+    .text2 {
+        text-align: center;
+    }
+    .inputPart {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    .inputEmail {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+    .inputEmail input{
+        padding: 0 10px;
+        height: 40px;
+        border: 1px solid hsl(0, 36%, 70%) ;
+        border-radius: 30px;
+        width: 100%;
+        font-size: 12px;
+    }
+    .inputEmail input::placeholder {
+        color: hsl(0, 36%, 70%);
+        font-size: 10px;
+        font-weight: bold;
+    }
+    .inputEmail .arrow {
+        height: 40px;
+        width: 55px;
+        
+    }
+    .inputEmail img{
+        width: 8px;
+        height: 15px;
+    }
+    .error p {
+        position: absolute;
+        left: 25px;
+    }
+    .errorIcon {
+        right: 60px;
+        width: 30px;
+        
+        
+    }
+}

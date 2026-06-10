@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base Apparel coming soon page</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center w-screen h-screen">
+    <main class="flex w-[85%] h-full relative sm:h-80 sm:p-10 sm:w-150">
+        <div class="logoPart absolute top-2 h-[6%] w-full sm:w-[60%] sm:left-0 sm:z-2 sm:left-8" >
+            <img src="./images/logo.svg" alt="logo picture" class="w-20">
+        </div>
+        <div class="imgPart absolute top-10 w-full h-[35%] sm:right-0 sm:w-[40%] z-1 sm:h-full sm:top-0">
+            <picture class="h-full">
+                <source media="(min-width: 500px)" srcset="./images/hero-desktop.jpg">
+                <source media="(max-width: 500px)" srcset="./images/hero-mobile.jpg">
+                <img src="./images/hero-desktop.jpg" alt="picture" class="w-full h-full object-cover">
+            </picture>
+        </div>
+        <div class="textPart flex flex-col justify-center items-center absolute bg-rose-50 h-[60%] bottom-0 w-full gap-4 sm:left-0 sm:w-[60%] sm:h-full sm:items-start sm:pl-8">
+            <p class="text-3xl max-w-40 text-center sm:text-left font-bold tracking-widest uppercase"><span class="font-light text-rose-400">We're</span> coming soon</p>
+
+            <p class="text-xs max-w-60 text-center text-rose-400 sm:text-left sm:max-w-70">Hello fellow shoppers! We're currently building our new fashion store.Add your email below to stay up-to-date with announcements and our launch deals.</p>
+
+            <div class="relative w-[85%] h-10 flex justify-center">
+                <div class="flex items-center justify-center w-full h-full relative bottom-0 max-w-70 ">
+
+                    <input placeholder="Email Address" type="email" class="bg-white rounded-3xl px-3 h-8 absolute left-0 w-full text-xs text-rose-400 border-1 border-rose-300 focus:outline-0">
+                    <div class="error hidden absolute right-17">
+                        <img src="./images/icon-error.svg" alt="error icon" class="w-4">
+                    </div>
+                    <div class="arrow w-4 h-4 bg-red-300 w-15 h-8 flex justify-center items-center right-0 absolute rounded-4xl">
+                        <img src="./images/icon-arrow.svg" alt="arrow" class="h-4">
+                    </div>
+                    <p class="error hidden text-red-500 absolute top-9 left-2 text-xs">Please provide a valid email</p>
+                </div>
+                
+            </div>
+            
+            
+        </div>
+    </main>
+    <script>
+        const emailCheck = /^(\S+)@(\S+)\.(\S+)$/;
+        const arrow = document.querySelector('.arrow');
+        const input = document.querySelector('input');
+        arrow.addEventListener('click', ()=>{
+            if(!emailCheck.test(input.value)){
+                document.querySelectorAll('.error').forEach(i=> {
+                    console.log(i);
+                    i.classList.add('block');
+                    i.classList.remove('hidden');
+                    
+                    
+                });
+            }else {
+                document.querySelectorAll('.error').forEach(i=> {
+                    console.log(i);
+                    i.classList.add('hidden');
+                    i.classList.remove('block');
+                });
+            }
+            console.log(emailCheck.test(input.value));
+        });
+    </script>
+</body>
+</html>
